@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>심규선 — AI경영컨설턴트</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy-deep:  #0a0f2e;
+    --navy-mid:   #111a45;
+    --navy-light: #1c2c6b;
+    --gold-bright:#e8be5a;
+    --gold-light: #f5d97a;
+    --gold-pale:  #faefc0;
+    --cream:      #faf7f0;
+    --white:      #ffffff;
+  }
+
+  html, body {
+    min-height: 100vh;
+    background: var(--navy-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif KR', serif;
+    padding: 40px 20px;
+  }
+
+  /* 배경 패턴 */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 20%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 80% 80%, rgba(28,44,107,0.5) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* 카드 외부 래퍼 (금빛 테두리) */
+  .card-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 2px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--gold-bright) 0%, rgba(201,168,76,0.2) 50%, var(--gold-bright) 100%);
+    box-shadow:
+      0 0 0 1px rgba(201,168,76,0.15),
+      0 20px 60px rgba(0,0,0,0.6),
+      0 4px 20px rgba(201,168,76,0.15);
+    animation: rise 0.9s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(28px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* 카드 본체 */
+  .card {
+    background: linear-gradient(160deg, var(--navy-mid) 0%, var(--navy-deep) 60%, #080c22 100%);
+    border-radius: 17px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* 카드 내부 미세 패턴 */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(201,168,76,0.03) 39px, rgba(201,168,76,0.03) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(201,168,76,0.03) 39px, rgba(201,168,76,0.03) 40px);
+    pointer-events: none;
+  }
+
+  /* 상단 금빛 장식선 */
+  .card-top-bar {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold-bright), var(--gold-light), var(--gold-bright), transparent);
+  }
+
+  /* 헤더 영역 */
+  .card-header {
+    padding: 36px 36px 28px;
+    position: relative;
+  }
+
+  /* AI 뱃지 */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 30px;
+    padding: 4px 12px;
+    margin-bottom: 20px;
+    animation: rise 0.9s 0.15s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold-bright);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .badge span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+  }
+
+  /* 이름 */
+  .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    margin-bottom: 6px;
+    animation: rise 0.9s 0.2s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  .name em {
+    display: block;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold-light);
+    font-size: 18px;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+  }
+
+  /* 직함 */
+  .title {
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: rgba(232,201,110,1.0);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    animation: rise 0.9s 0.25s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  .company {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.04em;
+    animation: rise 0.9s 0.3s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  /* 구분선 */
+  .divider {
+    margin: 0 36px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent);
+  }
+
+  /* 연락처 영역 */
+  .card-contacts {
+    padding: 24px 36px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: rise 0.9s 0.35s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+    cursor: default;
+    transition: transform 0.2s ease;
+  }
+
+  .contact-item.clickable {
+    cursor: pointer;
+  }
+
+  .contact-item.clickable:hover {
+    transform: translateX(4px);
+  }
+
+  .contact-item.clickable:hover .contact-icon {
+    background: rgba(201,168,76,0.25);
+    border-color: rgba(201,168,76,0.6);
+  }
+
+  .contact-item.clickable:hover .contact-label {
+    color: var(--gold-light);
+  }
+
+  .contact-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: rgba(201,168,76,0.08);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .contact-icon svg {
+    width: 16px; height: 16px;
+    stroke: var(--gold-bright);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .contact-text { display: flex; flex-direction: column; gap: 1px; }
+
+  .contact-meta {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: rgba(201,168,76,0.85);
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  .contact-label {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  /* 하단 푸터 */
+  .card-footer {
+    margin: 0 36px;
+    padding: 16px 0;
+    border-top: 1px solid rgba(201,168,76,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    animation: rise 0.9s 0.4s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: rgba(201,168,76,0.85);
+    letter-spacing: 0.06em;
+  }
+
+  .footer-emblem {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: rgba(201,168,76,0.6);
+    letter-spacing: 0.08em;
+  }
+
+  /* 복사 토스트 */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--navy-light);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 100;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="card-wrap">
+  <div class="card">
+    <div class="card-top-bar"></div>
+
+    <div class="card-header">
+      <div class="badge">
+        <div class="badge-dot"></div>
+        <span>AI Management Consultant</span>
+      </div>
+
+      <div class="name">
+        심규선
+        <em>Sim Gyu-seon</em>
+      </div>
+      <div class="title">AI경영컨설턴트</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card-contacts">
+
+      <!-- 이메일 (클릭 가능) -->
+      <a class="contact-item clickable" href="mailto:goodsonsim@gmail.com" title="이메일 보내기">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        </div>
+        <div class="contact-text">
+          <span class="contact-meta">Email</span>
+          <span class="contact-label">goodsonsim@gmail.com</span>
+        </div>
+      </a>
+
+      <!-- 전화 (클릭 시 복사) -->
+      <div class="contact-item clickable" onclick="copyPhone()" title="번호 복사">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.69a16 16 0 006.29 6.29l1.21-1.21a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div class="contact-text">
+          <span class="contact-meta">Mobile — 탭하면 복사</span>
+          <span class="contact-label" id="phone-label">010-2245-9507</span>
+        </div>
+      </div>
+
+      <!-- 카카오톡 (클릭 시 복사) -->
+      <div class="contact-item clickable" onclick="copyKakao()" title="카카오톡 ID 복사">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3C6.48 3 2 6.69 2 11.25c0 2.91 1.86 5.48 4.68 6.97L5.5 21l3.9-2.08c.85.18 1.72.27 2.6.27 5.52 0 10-3.69 10-8.19C22 6.69 17.52 3 12 3z"/></svg>
+        </div>
+        <div class="contact-text">
+          <span class="contact-meta">KakaoTalk — 탭하면 복사</span>
+          <span class="contact-label" id="kakao-label">goodyson</span>
+        </div>
+      </div>
+
+      <!-- 회사 -->
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        </div>
+        <div class="contact-text">
+          <span class="contact-meta">Company</span>
+          <span class="contact-label">(주)상상우리</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card-footer">
+      <span class="footer-tagline">AI로 진단하고 경영의 미래를 설계합니다</span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function copyPhone() {
+  const phone = '010-2245-9507';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(phone).then(() => showToast('📋 전화번호가 복사되었습니다'));
+  } else {
+    const el = document.createElement('textarea');
+    el.value = phone;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+    showToast('📋 전화번호가 복사되었습니다');
+  }
+}
+
+function copyKakao() {
+  const kakao = 'goodyson';
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(kakao).then(() => showToast('💬 카카오톡 ID가 복사되었습니다'));
+  } else {
+    const el = document.createElement('textarea');
+    el.value = kakao;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+    showToast('💬 카카오톡 ID가 복사되었습니다');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+</script>
+</body>
+</html>
